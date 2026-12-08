@@ -1,0 +1,43 @@
+name: SonarCloud PR decorator
+description: Decorates pull requests with SonarCloud analysis results as a workaround for the lack of native PR decoration support without organization binding
+
+inputs:
+  sonar-token:
+    description: 'SonarCloud authentication token'
+    required: true
+  sonar-organization:
+    description: 'SonarCloud organization key'
+    required: true
+  sonar-project-key:
+    description: 'SonarCloud project key'
+    required: true
+  sonar-base-url:
+    description: 'SonarCloud base URL'
+    required: false
+  pull-request-number:
+    description: 'The current pull request key to fetch'
+    required: true
+  GITHUB_TOKEN:
+    description: 'GitHub authentication token'
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install dependencies
+      shell: bash
+      run: |
+        pip install -r requirements.txt
+
+    - name: Run SonarCloud PR decorator
+      shell: bash
+      env:
+        SONAR_TOKEN: ${{ inputs.sonar-token }}
+        SONAR_ORGANIZATION: ${{ inputs.sonar-organization }}
+        SONAR_PROJECT_KEY: ${{ inputs.sonar-project-key }}
+        SONAR_BASE_URL: ${{ inputs.sonar-base-url }}
+        PULL_REQUEST_NUMBER: ${{ inputs.pull-request-number }}
+        GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
+        GIT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        python3 src/main.py
