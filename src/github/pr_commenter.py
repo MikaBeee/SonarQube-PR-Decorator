@@ -53,6 +53,5 @@ def post_comment(issues_parsed, GITHUB_TOKEN, repository_url, pr_num, head_sha):
         urllib.request.urlopen(req)
     except:
         print_red("ERR: Failed to post comment, is this token allowed to POST?")
-        print(json.dumps(payload))
         pass
 

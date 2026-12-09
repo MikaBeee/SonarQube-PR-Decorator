@@ -24,11 +24,6 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Install dependencies
-      shell: bash
-      run: |
-        pip install -r requirements.txt
-
     - name: Run SonarCloud PR decorator
       shell: bash
       env:

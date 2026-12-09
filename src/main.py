@@ -28,3 +28,7 @@ print("Fetching PR issues")
 issues = utils.get_pr_issues(SONAR_BASE_URL, SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY, PULL_REQUEST_NUMBER)
 print(f"Found {len(issues)} issues.")
 
+print("Sending PR decoration")
+prc.post_comment(parser.parse_issues(issues),GITHUB_TOKEN,repository_url,PULL_REQUEST_NUMBER,GIT_HEAD_SHA)
+print("PR decoration sent, exiting succesfully!")
+
