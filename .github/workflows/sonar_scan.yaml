@@ -1,0 +1,51 @@
+name: Sonar scan
+
+on:
+    push:
+        branches: ["master"]
+    pull_request:
+        types: [opened, reopened, synchronize]
+
+jobs:
+    master-branch-scan:
+        if: ${{ github.event_name == 'push' }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+              with:
+                fetch-depth: 0
+
+            - name: Manual sonar scan
+              uses: SonarSource/sonarqube-scan-action@v8.5.1
+              env:
+                SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+              with:
+                projectBaseDir: src
+                args: >
+                    -Dsonar.organization=${{ secrets.SONAR_ORG }}
+                    "-Dsonar.projectname=${{ secrets.SONAR_PROJNAME }}"
+                    -Dsonar.projectkey=${{ secrets.SONAR_PROJKEY }}
+    
+    pull-request-scan:
+        if: ${{ github.event_name == 'pull_request' }}
+        runs-on: ubuntu-latest
+        steps: 
+            - name: Checkout code
+              uses: actions/checkout@v7
+              with:
+                fetch-depth: 0
+            
+            - name: Scan pr
+              uses: SonarSource/sonarqube-scan-action@v8.5.1
+              env:
+                SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+              with:
+                projectBaseDir: src
+                args: >
+                    -Dsonar.organization=${{ secrets.SONAR_ORG }}
+                    "-Dsonar.projectname=${{ secrets.SONAR_PROJNAME }}"
+                    -Dsonar.projectkey=${{ secrets.SONAR_PROJKEY }}
+
+            
+  

@@ -26,4 +26,5 @@ utils.validate_authentication_sonar_project(SONAR_BASE_URL, SONAR_TOKEN, SONAR_O
 print("Starting SonarCloud PR decorator...")
 print("Fetching PR issues")
 issues = utils.get_pr_issues(SONAR_BASE_URL, SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY, PULL_REQUEST_NUMBER)
-print(len(issues), "found")
+print(f"Found {len(issues)} issues.")
+
