@@ -47,5 +47,11 @@ jobs:
                     "-Dsonar.projectName=${{ secrets.SONAR_PROJNAME }}"
                     -Dsonar.projectKey=${{ secrets.SONAR_PROJKEY }}
 
-            
-  
+            - name: Sonar PR decoration
+              uses: MikaBeee/SonarQube-PR-Decorator@v1.0.0
+              with:
+                  sonar-token: ${{ secrets.SONAR_TOKEN }}
+                  sonar-organization: ${{ secrets.SONAR_ORG }}
+                  sonar-project-key: ${{ secrets.SONAR_PROJKEY }}
+                  pull-request-number: ${{ github.event.pull_request.number }}
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
