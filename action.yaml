@@ -1,5 +1,9 @@
 name: SonarCloud PR decorator
-description: Decorates pull requests with SonarCloud analysis results as a workaround for the lack of native PR decoration support without organization binding
+description: Decorate PRs with inline SonarQube findings without linking your organization to SonarQube.
+branding:
+  color: 'blue'
+  icon: 'check-square'
+
 
 inputs:
   sonar-token:
