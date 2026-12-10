@@ -57,7 +57,7 @@ def get_pr_issues(SONAR_BASE_URL, SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT
     req.add_header("Authorization", f"Bearer {SONAR_TOKEN}")
     try:
         resp = urllib.request.urlopen(req)
-        return json.load(resp)
+        return json.load(resp)["issues"]
     except urllib.error.HTTPError as e:
         print_red(f"Sonar HTTP error: {e.code} {e.reason}")
         raise

@@ -41,6 +41,9 @@ jobs:
     
     pull-request-scan:
         if: ${{ github.event_name == 'pull_request' }}
+        permissions:
+            contents: read
+            pull-requests: write
         runs-on: ubuntu-latest
         steps: 
             - name: Checkout code
