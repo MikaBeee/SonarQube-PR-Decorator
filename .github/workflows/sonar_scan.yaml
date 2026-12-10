@@ -16,16 +16,16 @@ jobs:
               with:
                 fetch-depth: 0
 
-            - uses: actions/setup-python@v5
+            - uses: actions/setup-python@v7.1.0
               with:
-                python-version: '3.9'
+                python-version: '3.13'
                 cache: 'pip'
             
             - name: Python unittests
               run: |
-                py -3.9 -m pip install coverage
-                py -3.9 -m coverage run --source=src -m unittest discover -s tests
-                py -3.9 -m coverage xml -o coverage.xml
+                py -3.13 -m pip install coverage
+                py -3.13 -m coverage run --source=src -m unittest discover -s tests
+                py -3.13 -m coverage xml -o coverage.xml
 
             - name: Manual sonar scan
               uses: SonarSource/sonarqube-scan-action@v8.5.1
