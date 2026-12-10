@@ -38,5 +38,7 @@ runs:
         PULL_REQUEST_NUMBER: ${{ inputs.pull-request-number }}
         GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
         GIT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        ACTION_PATH: ${{ github.action_path }}
       run: |
+        cd "$ACTION_PATH"
         python3 -m src.main
