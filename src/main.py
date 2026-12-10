@@ -15,8 +15,14 @@ def main():
     github_token = os.getenv("GITHUB_TOKEN")
     repository = os.getenv("GITHUB_REPOSITORY")
     github_api_url = os.getenv("GITHUB_API_URL")
+    github_server_url = os.getenv("GITHUB_SERVER_URL") or "https://github.com"
     git_head_sha = os.getenv("GIT_HEAD_SHA")
+    pull_request_head_ref = os.getenv("GITHUB_HEAD_REF") or git_head_sha
+    pull_request_head_repository = os.getenv("PR_HEAD_REPOSITORY") or repository
     repository_url = f"{github_api_url.rstrip('/')}/repos/{repository}"
+    repository_html_url = (
+        f"{github_server_url.rstrip('/')}/{pull_request_head_repository}"
+    )
 
     utils.preflight(
         sonar_base_url,
@@ -52,6 +58,10 @@ def main():
         repository_url,
         pull_request_number,
         git_head_sha,
+        repository_html_url,
+        pull_request_head_ref,
+        sonar_base_url,
+        sonar_project_key,
     )
     print("PR decoration sent, exiting succesfully!")
 

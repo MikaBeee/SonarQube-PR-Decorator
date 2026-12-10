@@ -99,6 +99,7 @@ class ParseIssuesTests(unittest.TestCase):
   ]""")
         result = parse_issues(issues)
 
+        self.assertEqual(result[0]["key"], "01fc972e-2a3c-433e-bcae-0bd7f88f5123")
         self.assertEqual(result[0]["rule"], "checkstyle:com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck")
         self.assertEqual(result[0]["message"], "'3' is a magic number.")
         self.assertEqual(result[0]["severity"], "MINOR")
