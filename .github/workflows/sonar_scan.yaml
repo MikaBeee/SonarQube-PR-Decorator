@@ -22,9 +22,9 @@ jobs:
             
             - name: Python unittests
               run: |
-                py -3.13 -m pip install coverage
-                py -3.13 -m coverage run --source=src -m unittest discover -s tests
-                py -3.13 -m coverage xml -o coverage.xml
+                python -m pip install coverage
+                python -m coverage run --source=src -m unittest discover -s tests
+                python -m coverage xml -o coverage.xml
 
             - name: Manual sonar scan
               uses: SonarSource/sonarqube-scan-action@v8.5.1
