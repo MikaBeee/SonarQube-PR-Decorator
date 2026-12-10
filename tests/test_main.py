@@ -17,7 +17,10 @@ class MainTests(unittest.TestCase):
             "GITHUB_TOKEN": "github-token",
             "GITHUB_REPOSITORY": "owner/repo",
             "GITHUB_API_URL": "https://api.github.example/",
+            "GITHUB_SERVER_URL": "https://github.com",
             "GIT_HEAD_SHA": "head-sha",
+            "GITHUB_HEAD_REF": "feature/demo",
+            "PR_HEAD_REPOSITORY": "contributor/repo",
         }
         issues = [{"rule": "example:rule"}]
         parsed_issues = [{"location": "src/app.py"}]
@@ -58,6 +61,10 @@ class MainTests(unittest.TestCase):
             "https://api.github.example/repos/owner/repo",
             "123",
             "head-sha",
+            "https://github.com/contributor/repo",
+            "feature/demo",
+            "https://sonar.example/",
+            "project",
         )
 
 

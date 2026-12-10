@@ -5,6 +5,7 @@ class IssueImpact(TypedDict):
     severity: str
 
 class ParsedIssue(TypedDict):
+    key: str
     rule: str
     message: str
     severity: str
@@ -21,6 +22,7 @@ def parse_issues(issues):
 
     for issue in issues:
         issue_dict: ParsedIssue = {
+            "key": issue["key"],
             "rule": issue["rule"],
             "message": issue["message"],
             "severity": issue["severity"],
