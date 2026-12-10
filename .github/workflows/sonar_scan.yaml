@@ -31,12 +31,10 @@ jobs:
               env:
                 SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
               with:
-                projectBaseDir: src
                 args: >
                     -Dsonar.organization=${{ secrets.SONAR_ORG }}
                     "-Dsonar.projectName=${{ secrets.SONAR_PROJNAME }}"
                     -Dsonar.projectKey=${{ secrets.SONAR_PROJKEY }}
-                    -Dsonar.sources=src
                     -Dsonar.tests=tests
                     -Dsonar.python.coverage.reportPaths=coverage.xml
     
@@ -54,7 +52,6 @@ jobs:
               env:
                 SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
               with:
-                projectBaseDir: src
                 args: >
                     -Dsonar.organization=${{ secrets.SONAR_ORG }}
                     "-Dsonar.projectName=${{ secrets.SONAR_PROJNAME }}"
