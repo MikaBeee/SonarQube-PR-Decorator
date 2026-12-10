@@ -3,32 +3,59 @@ Main entry point for the SonarCloud PR decorator action.
 """
 
 import os
-import utils
-import parser
-import github.pr_commenter as prc
+from src import parser, utils
+from src.github import pr_commenter as prc
 
-SONAR_TOKEN = os.getenv("SONAR_TOKEN")                                  # required for SonarCloud authentication
-SONAR_ORGANIZATION = os.getenv("SONAR_ORGANIZATION")                    # required for SonarCloud organization
-SONAR_PROJECT_KEY = os.getenv("SONAR_PROJECT_KEY")                      # required for SonarCloud project
-SONAR_BASE_URL = os.getenv("SONAR_BASE_URL", "https://sonarcloud.io")   # optional, defaults to https://sonarcloud.io
-PULL_REQUEST_NUMBER = os.getenv("PULL_REQUEST_NUMBER")                  # required for PR analysis
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")                                # required for GitHub authentication
-REPOSITORY = os.getenv("GITHUB_REPOSITORY")                             # owner/repo
-GITHUB_API_URL = os.getenv("GITHUB_API_URL")                            # GitHub API base URL
-GIT_HEAD_SHA = os.getenv("GIT_HEAD_SHA")                                # SHA of the pr head starting the fetch
-repository_url = f"{GITHUB_API_URL.rstrip('/')}/repos/{REPOSITORY}"
+def main():
+    sonar_token = os.getenv("SONAR_TOKEN")
+    sonar_organization = os.getenv("SONAR_ORGANIZATION")
+    sonar_project_key = os.getenv("SONAR_PROJECT_KEY")
+    sonar_base_url = (os.getenv("SONAR_BASE_URL") or "").strip() or "https://sonarcloud.io"
+    pull_request_number = os.getenv("PULL_REQUEST_NUMBER")
+    github_token = os.getenv("GITHUB_TOKEN")
+    repository = os.getenv("GITHUB_REPOSITORY")
+    github_api_url = os.getenv("GITHUB_API_URL")
+    git_head_sha = os.getenv("GIT_HEAD_SHA")
+    repository_url = f"{github_api_url.rstrip('/')}/repos/{repository}"
 
-# Perform preflight checks for required environment variables
-utils.preflight(SONAR_BASE_URL, SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY, PULL_REQUEST_NUMBER, GITHUB_TOKEN)
-print("Preflight done, continuing...")
-utils.validate_authentication_sonar_project(SONAR_BASE_URL, SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY)
+    utils.preflight(
+        sonar_base_url,
+        sonar_token,
+        sonar_organization,
+        sonar_project_key,
+        pull_request_number,
+        github_token,
+    )
+    print("Preflight done, continuing...")
+    utils.validate_authentication_sonar_project(
+        sonar_base_url,
+        sonar_token,
+        sonar_organization,
+        sonar_project_key,
+    )
 
-print("Starting SonarCloud PR decorator...")
-print("Fetching PR issues")
-issues = utils.get_pr_issues(SONAR_BASE_URL, SONAR_TOKEN, SONAR_ORGANIZATION, SONAR_PROJECT_KEY, PULL_REQUEST_NUMBER)
-print(f"Found {len(issues)} issues.")
+    print("Starting SonarCloud PR decorator...")
+    print("Fetching PR issues")
+    issues = utils.get_pr_issues(
+        sonar_base_url,
+        sonar_token,
+        sonar_organization,
+        sonar_project_key,
+        pull_request_number,
+    )
+    print(f"Found {len(issues)} issues.")
 
-print("Sending PR decoration")
-prc.post_comment(parser.parse_issues(issues),GITHUB_TOKEN,repository_url,PULL_REQUEST_NUMBER,GIT_HEAD_SHA)
-print("PR decoration sent, exiting succesfully!")
+    print("Sending PR decoration")
+    prc.post_comment(
+        parser.parse_issues(issues),
+        github_token,
+        repository_url,
+        pull_request_number,
+        git_head_sha,
+    )
+    print("PR decoration sent, exiting succesfully!")
+
+
+if __name__ == "__main__":
+    main()
 

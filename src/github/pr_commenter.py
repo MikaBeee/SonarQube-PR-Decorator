@@ -4,8 +4,8 @@ import urllib.parse
 import urllib.error
 import json
 
-from parser import ParsedIssue
-from utils import print_red
+from src.parser import ParsedIssue
+from src.utils import print_red
 
 # Construct message for a single issue on PR
 def message_constructor(issue: ParsedIssue):

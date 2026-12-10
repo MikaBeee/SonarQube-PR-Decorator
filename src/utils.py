@@ -5,7 +5,7 @@ import json
 
 def preflight(sonar_base_url, sonar_token, sonar_org, project_key, pull_request_num, github_token):
     # Preflight checks for required environment variables
-    if not sonar_base_url:
+    if not sonar_base_url or not sonar_base_url.strip():
         sonar_base_url = "https://sonarcloud.io"
         print_blue(f"INFO: SONAR_BASE_URL not set, using default: {sonar_base_url}")
     if not sonar_token:
