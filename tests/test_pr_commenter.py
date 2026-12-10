@@ -46,6 +46,7 @@ def make_comment(issue, body=None, **overrides):
             HEAD_REF,
             SONAR_BASE_URL,
             SONAR_PROJECT_KEY,
+            PR_NUMBER,
         ),
     }
     comment.update(overrides)
@@ -84,17 +85,39 @@ class MessageConstructorTests(unittest.TestCase):
             HEAD_REF,
             SONAR_BASE_URL,
             SONAR_PROJECT_KEY,
+            PR_NUMBER,
         )
 
         self.assertIn("<!-- sonar-pr-decorator:issue=issue-1 -->", message)
-        self.assertIn("[example:rule](https://sonar.example/project/issues?id=project&open=issue-1)", message)
-        self.assertIn("Severity: MAJOR", message)
+        self.assertIn(
+            "[example:rule](https://sonar.example/project/issues"
+            "?id=project&pullRequest=123&open=issue-1)",
+            message,
+        )
+        self.assertIn("**Severity:** MAJOR", message)
         self.assertIn(
             "[src/app.py](https://github.com/contributor/repo/blob/feature/demo/src/app.py#L4-L6)",
             message,
         )
-        self.assertIn("Effort: 10min", message)
-        self.assertIn("Message: Example finding", message)
+        self.assertIn("**Effort:** 10min", message)
+        self.assertIn("**Message:** Example finding", message)
+
+    def test_preserves_sonar_issue_key_verbatim(self):
+        issue = make_issue(key="AaJgBHefYSUdqw7lsNc-")
+
+        message = pr_commenter.message_constructor(
+            issue,
+            REPOSITORY_HTML_URL,
+            HEAD_REF,
+            SONAR_BASE_URL,
+            SONAR_PROJECT_KEY,
+            "3",
+        )
+
+        self.assertIn(
+            "open=AaJgBHefYSUdqw7lsNc-",
+            message,
+        )
 
 
 class PostCommentTests(unittest.TestCase):
@@ -136,6 +159,7 @@ class PostCommentTests(unittest.TestCase):
                         HEAD_REF,
                         SONAR_BASE_URL,
                         SONAR_PROJECT_KEY,
+                        PR_NUMBER,
                     ),
                 }
             ],

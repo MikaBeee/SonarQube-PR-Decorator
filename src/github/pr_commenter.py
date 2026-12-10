@@ -16,6 +16,7 @@ def message_constructor(
     head_ref,
     sonar_base_url,
     sonar_project_key,
+    pull_request_number,
 ):
     issue_key = issue["key"]
     path = quote(issue["location"], safe="/")
@@ -28,19 +29,21 @@ def message_constructor(
     )
     sonar_issue_url = (
         f"{sonar_base_url.rstrip('/')}/project/issues"
-        f"?id={quote(sonar_project_key, safe='')}&open={quote(issue_key, safe='')}"
+        f"?id={quote(sonar_project_key, safe='')}"
+        f"&pullRequest={quote(str(pull_request_number), safe='')}"
+        f"&open={quote(issue_key, safe='')}"
     )
 
     return "\n".join(
         [
             ISSUE_MARKER.format(key=issue_key),
             f"# Rule: [{issue['rule']}]({sonar_issue_url})",
-            f"Type: {issue['type']}",
-            f"Severity: {issue['severity']}",
-            f"Location: [{issue['location']}]({source_url})",
-            f"Message: {issue['message']}",
-            f"Effort: {issue.get('effort') or 'Not specified'}",
-            f"Lines {startline}-{endline}",
+            f"**Type:** {issue['type']}",
+            f"**Severity:** {issue['severity']}",
+            f"**Location:** [{issue['location']}]({source_url})",
+            f"**Message:** {issue['message']}",
+            f"**Lines:** {startline}-{endline}\n\n",
+            f"<sub>**Effort:** {issue.get('effort') or 'Not specified'}</sub>"
         ]
     )
 
@@ -194,6 +197,7 @@ def post_comment(
             head_ref,
             sonar_base_url,
             sonar_project_key,
+            pull_request_number,
         )
         candidates = comments_by_key.get(issue["key"], [])
         current_comment = next(
