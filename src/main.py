@@ -3,14 +3,13 @@ Main entry point for the SonarCloud PR decorator action.
 """
 
 import os
-import utils
-import parser
-import github.pr_commenter as prc
+from src import parser, utils
+from src.github import pr_commenter as prc
 
 SONAR_TOKEN = os.getenv("SONAR_TOKEN")                                  # required for SonarCloud authentication
 SONAR_ORGANIZATION = os.getenv("SONAR_ORGANIZATION")                    # required for SonarCloud organization
 SONAR_PROJECT_KEY = os.getenv("SONAR_PROJECT_KEY")                      # required for SonarCloud project
-SONAR_BASE_URL = os.getenv("SONAR_BASE_URL", "https://sonarcloud.io")   # optional, defaults to https://sonarcloud.io
+SONAR_BASE_URL = (os.getenv("SONAR_BASE_URL") or "").strip() or "https://sonarcloud.io"  # optional, defaults to https://sonarcloud.io
 PULL_REQUEST_NUMBER = os.getenv("PULL_REQUEST_NUMBER")                  # required for PR analysis
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")                                # required for GitHub authentication
 REPOSITORY = os.getenv("GITHUB_REPOSITORY")                             # owner/repo

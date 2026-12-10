@@ -7,7 +7,7 @@ on:
         types: [opened, reopened, synchronize]
 
 jobs:
-    master-branch-scan:
+    master-branch-scan-and-test:
         if: ${{ github.event_name == 'push' }}
         runs-on: ubuntu-latest
         steps:
@@ -15,6 +15,17 @@ jobs:
               uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+
+            - uses: actions/setup-python@v5
+              with:
+                python-version: '3.9'
+                cache: 'pip'
+            
+            - name: Python unittests
+              run: |
+                py -3.9 -m pip install coverage
+                py -3.9 -m coverage run --source=src -m unittest discover -s tests
+                py -3.9 -m coverage xml -o coverage.xml
 
             - name: Manual sonar scan
               uses: SonarSource/sonarqube-scan-action@v8.5.1
@@ -26,6 +37,9 @@ jobs:
                     -Dsonar.organization=${{ secrets.SONAR_ORG }}
                     "-Dsonar.projectName=${{ secrets.SONAR_PROJNAME }}"
                     -Dsonar.projectKey=${{ secrets.SONAR_PROJKEY }}
+                    -Dsonar.sources=src
+                    -Dsonar.tests=tests
+                    -Dsonar.python.coverage.reportPaths=coverage.xml
     
     pull-request-scan:
         if: ${{ github.event_name == 'pull_request' }}
@@ -46,6 +60,7 @@ jobs:
                     -Dsonar.organization=${{ secrets.SONAR_ORG }}
                     "-Dsonar.projectName=${{ secrets.SONAR_PROJNAME }}"
                     -Dsonar.projectKey=${{ secrets.SONAR_PROJKEY }}
+
 
             - name: Sonar PR decoration
               uses: MikaBeee/SonarQube-PR-Decorator@v1.0.0
