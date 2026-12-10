@@ -72,7 +72,10 @@ class SonarRequestTests(unittest.TestCase):
         print_red.assert_called_once_with("Sonar HTTP error: 401 Unauthorized")
 
     def test_fetches_and_decodes_pull_request_issues(self):
-        response_body = {"issues": [{"rule": "example:rule"}]}
+        response_body = {
+            "total": 1,
+            "issues": [{"rule": "example:rule"}],
+        }
         response = io.BytesIO(json.dumps(response_body).encode("utf-8"))
 
         with patch("src.utils.urllib.request.urlopen", return_value=response) as urlopen:
@@ -90,7 +93,7 @@ class SonarRequestTests(unittest.TestCase):
             "https://sonar.example/api/issues/search?organization=my+organization&projects=my+project&pullRequest=123",
         )
         self.assertEqual(request.get_header("Authorization"), "Bearer sonar-token")
-        self.assertEqual(result, response_body)
+        self.assertEqual(result, response_body["issues"])
 
     def test_fetch_reraises_http_errors(self):
         error = urllib.error.HTTPError(
